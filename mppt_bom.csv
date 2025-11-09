@@ -1,0 +1,60 @@
+Reference,Description,Part Number,Manufacturer,LCSC Part #,Package,Quantity per Channel,Quantity Total (4 ch),Unit Price (USD),Extended Price (USD),Notes
+Q1,P-Channel MOSFET High-Side,DMG2305UX-7,Diodes Inc.,C116020,SOT-23,1,4,0.079,0.316,Vds=-20V Id=-4.2A Rds(on)~75mΩ@Vgs=-3.3V
+Q2,N-Channel MOSFET Low-Side,AO3400A,Alpha & Omega,C20917,SOT-23,1,4,0.012,0.048,Vds=30V Id=5.7A Rds(on)~60mΩ@Vgs=2.5V
+U1,Current Sense Amplifier,INA180A1IDBVR,Texas Instruments,C128136,SOT-23-6,1,4,0.490,1.960,Gain=20V/V Vcm=26V BW=350kHz
+L1,Inductor 22µH,SWPA4020S220MT,Sunlord,C409664,4020,1,4,0.051,0.204,22µH 2.3A DCR=75mΩ 4mm×4mm×2mm
+C_IN,Input Capacitor,CL31A226KBHNNNE,Samsung,C313095,1206,1,4,0.065,0.260,22µF 16V X7R
+C_OUT,Output Capacitor,CL31A476MQHNNNE,Samsung,C96123,1206,1,4,0.038,0.152,47µF 10V X7R
+R_SENSE,Current Sense Resistor,2512W4J0R05T5E,UNI-ROYAL,C132195,2512,1,4,0.025,0.100,0.05Ω ±5% 1W
+R1,Voltage Divider Upper,0603WAF1004T5E,UNI-ROYAL,C22935,0603,1,4,0.001,0.004,1MΩ ±1% 1/10W
+R2,Voltage Divider Lower,0603WAF4703T5E,UNI-ROYAL,C23077,0603,1,4,0.001,0.004,470kΩ ±1% 1/10W
+R_GATE1,Gate Resistor P-Channel,0603WAF100JT5E,UNI-ROYAL,C22859,0603,1,4,0.001,0.004,10Ω ±1% 1/10W
+R_GATE2,Gate Resistor N-Channel,0603WAF100JT5E,UNI-ROYAL,C22859,0603,1,4,0.001,0.004,10Ω ±1% 1/10W
+R_INA,INA180 Reference Resistor,0603WAF1002T5E,UNI-ROYAL,C25804,0603,1,4,0.001,0.004,10kΩ ±1% 1/10W Sets gain configuration
+C_BYPASS1,Bypass Capacitor INA180,C14663,Yageo,C14663,0603,1,4,0.002,0.008,100nF 10V X7R Place near INA180
+C_BYPASS2,Bypass Capacitor MCU,C14663,Yageo,C14663,0603,1,4,0.002,0.008,100nF 10V X7R Place near MCU pins
+,,,,,,,,Sub-Total per Channel,0.770,
+,,,,,,,,Sub-Total 4 Channels,3.080,
+
+COMMON COMPONENTS,,,,,,,,,
+U_MCU,Microcontroller,STM32L072xxx,STMicroelectronics,Varies by variant,Varies,N/A,1,2.000,2.000,Select appropriate variant for pin count
+C_MCU_BULK,MCU Bulk Capacitor,CL31A476MQHNNNE,Samsung,C96123,1206,N/A,2,0.038,0.076,10µF near VDD pins
+C_MCU_BYPASS,MCU Bypass Capacitors,C14663,Yageo,C14663,0603,N/A,6,0.002,0.012,100nF per VDD pin
+R_BATTERY_DIV1,Battery Sense Upper,0603WAF1004T5E,UNI-ROYAL,C22935,0603,N/A,1,0.001,0.001,1MΩ for battery voltage divider
+R_BATTERY_DIV2,Battery Sense Lower,0603WAF4703T5E,UNI-ROYAL,C23077,0603,N/A,1,0.001,0.001,470kΩ for battery voltage divider
+C_BATTERY,Battery Bulk Capacitor,CL31A476MQHNNNE,Samsung,C96123,1206,N/A,2,0.038,0.076,47µF at battery terminals
+CONN_SOLAR,Solar Panel Connectors,Varies,Varies,Varies,Varies,N/A,4,0.200,0.800,Screw terminal or wire-to-board
+CONN_BATTERY,Battery Connector,Varies,Varies,Varies,Varies,N/A,1,0.200,0.200,Screw terminal or battery holder
+,,,,,,,,Common Components Sub-Total,3.166,
+
+OPTIONAL COMPONENTS,,,,,,,,,
+LED1,Status LED,Standard LED,Generic,C72041,0603,N/A,1,0.010,0.010,Optional status indication
+R_LED,LED Current Limit,0603WAF1002T5E,UNI-ROYAL,C25804,0603,N/A,1,0.001,0.001,1kΩ for ~2mA LED current
+CONN_DEBUG,Debug/Programming Header,Header 2x5,Generic,Varies,2.54mm pitch,N/A,1,0.100,0.100,For SWD programming
+,,,,,,,,Optional Sub-Total,0.111,
+
+,,,,,,,,GRAND TOTAL (4-channel MPPT),6.357,Excludes PCB and assembly
+
+NOTES:
+"1. All prices are approximate and based on quantity 100-1000 from LCSC as of 2025"
+"2. Extended prices calculated for 4-channel system"
+"3. MCU price varies significantly by variant - budget $2-3 for STM32L072"
+"4. PCB cost estimate: $1-2 for small quantity, <$0.50 in volume"
+"5. Assembly cost not included - depends on quantity and service"
+"6. Total BOM cost per unit: ~$6.50 in moderate quantities (100+)"
+"7. All ceramic capacitors should be X7R or X5R dielectric"
+"8. Resistor tolerance: ±1% for dividers, ±5% acceptable for gates"
+"9. Consider adding test points for debugging: ~$0.10"
+"10. Thermal management: SOT-23 MOSFETs adequate for <1A continuous"
+
+ALTERNATE PARTS:
+"Q1 alternate: SI2301DS (C10487, $0.032) - Lower cost but higher Rds(on) ~110mΩ"
+"Q2 alternate: SI2302DS (C10438, $0.030) - Similar performance"
+"L1 alternate: Various 22µH inductors in 4020 or larger package"
+"INA180 alternate: INA181 (higher bandwidth) or discrete op-amp solution"
+"MCU alternate: STM32L0 family, ensure sufficient PWM channels (8 total needed)"
+
+SUPPLIER INFORMATION:
+"Primary: LCSC (lcsc.com) - All components available"
+"Alternate: Digikey, Mouser, Arrow - For prototyping or small quantities"
+"Manufacturing: JLCPCB, PCBWay - PCB + assembly services available"
